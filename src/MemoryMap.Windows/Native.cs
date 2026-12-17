@@ -110,6 +110,14 @@ internal static partial class Native
     public struct SystemProcessInfo
     {
         [FieldOffset(0)] public uint NextEntryOffset;
+        [FieldOffset(4)] public uint Threads;
+        [FieldOffset(40)] public long User;
+        [FieldOffset(48)] public long Kernel;
+        [FieldOffset(88)] public nint Parent;
+        [FieldOffset(96)] public uint Handles;
+        [FieldOffset(136)] public long Peak;
+        [FieldOffset(232)] public long Read;
+        [FieldOffset(240)] public long Written;
         [FieldOffset(8)] public long WorkingSetPrivateSize;
         [FieldOffset(32)] public long CreateTime;
         [FieldOffset(56)] public ushort ImageNameLength;

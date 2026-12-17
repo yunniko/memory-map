@@ -7,5 +7,7 @@
     <PackageVersion Include="Avalonia.Angle.Windows.Natives" Version="2.1.27548.20260419" />
     <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.1.4" />
     <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageVersion Include="SQLitePCLRaw.provider.winsqlite3" Version="3.0.5" />
   </ItemGroup>
 </Project>

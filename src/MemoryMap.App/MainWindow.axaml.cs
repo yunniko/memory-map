@@ -57,6 +57,12 @@ public partial class MainWindow : Window
         };
     }
 
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    internal void AttachAudit(AuditRecorder recorder)
+    {
+        Views.Items.Add(new TabItem { Header = "Analytics", Content = new AuditPanel(recorder) });
+    }
+
     private bool IsOnScreen => IsVisible && WindowState != WindowState.Minimized;
 
     /// <summary>Whether a close may hide the window instead: only the user's own close (the X,

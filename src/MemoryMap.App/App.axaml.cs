@@ -35,6 +35,12 @@ public partial class App : Application
             var model = new MainViewModel(live, os.Actions, settings, os.Startup, os.Tray);
             var window = new MainWindow { DataContext = model };
             desktop.MainWindow = window;
+            if (OperatingSystem.IsWindows())
+            {
+                var audit = new AuditRecorder(os.Sampler);
+                window.AttachAudit(audit);
+                desktop.Exit += (_, _) => { if (OperatingSystem.IsWindows()) audit.Dispose(); };
+            }
             // Closing the window may only hide it; the app ends when it really closes (Exit, or tray off).
             desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
             var tray = new TrayController(this, model, window.Reveal, () => desktop.Shutdown());

@@ -35,6 +35,14 @@ public sealed record ProcessSample(
     long WorkingSet,
     long PrivateCommit)
 {
+    public int ParentPid { get; init; }
+    public uint Threads { get; init; }
+    public uint Handles { get; init; }
+    public long Peak { get; init; }
+    public long CpuTicks { get; init; }
+    public long ReadBytes { get; init; }
+    public long WriteBytes { get; init; }
+
     /// <summary>The image name without a trailing ".exe".</summary>
     public string Name =>
         ImageName.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? ImageName[..^4] : ImageName;
@@ -72,6 +80,7 @@ public sealed record SystemMemory(
     IReadOnlyList<MemoryFigure> AvailableNamed,
     TimeSpan Uptime)
 {
+    public long? PagedTotal { get; init; }
     public long Used => TotalPhysical - Available;
 
     /// <summary>The kernel's own allocations in RAM, the history's kernel line (Windows: nonpaged plus

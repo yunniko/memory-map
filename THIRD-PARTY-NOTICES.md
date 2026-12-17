@@ -1,12 +1,14 @@
 # Third-party notices
 
 Memory Map's own code is under the MIT licence in `LICENSE`. The published programs
-(the Windows zip, the Linux archives and the `.deb`) are self-contained: compiled ahead of time,
+(the Windows zip, the Linux archives and the `.deb`) are self-contained:
 they carry the components below, each under its own licence.
 
 | Component | Version | Licence | Copyright |
 |---|---|---|---|
-| .NET runtime (Native AOT) | 10.0 | MIT (with the runtime's own third-party notices) | .NET Foundation and Contributors |
+| Microsoft.Data.Sqlite.Core | 10.0.16 | MIT | .NET Foundation and Contributors |
+| SQLitePCLRaw.core and SQLitePCLRaw.provider.winsqlite3 | 3.0.5 | Apache-2.0 | Eric Sink |
+| .NET runtime (Native AOT or self-contained JIT) | 10.0 | MIT (with the runtime's own third-party notices) | .NET Foundation and Contributors |
 | Avalonia (core, Desktop, Win32, X11, FreeDesktop, Skia, HarfBuzz, Themes.Fluent) | 12.1.4 | MIT | The AvaloniaUI Project |
 | SkiaSharp, with native Skia | 3.119.4 | MIT; Skia: BSD-3-Clause | Microsoft Corporation; Google Inc. |
 | HarfBuzzSharp, with native HarfBuzz | 8.3.1.3 | MIT; HarfBuzz: Old MIT | Microsoft Corporation; HarfBuzz contributors |

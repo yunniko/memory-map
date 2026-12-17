@@ -43,7 +43,7 @@ public sealed unsafe class WindowsMemorySampler : IMemorySampler
 
     /// <summary>Windows' names for its groups and the rest of in-use memory (D025).</summary>
     public static readonly PlatformNames Names = new("Windows & services", "WSL / Docker VMs", "Shared & other",
-        "In use but owned by no single process: shared DLLs and memory, page tables and the like.");
+        "Calculated residual after private working sets and named figures. Includes shared pages and other unattributed memory.");
 
     private readonly TimeProvider _clock;
 
@@ -125,7 +125,8 @@ public sealed unsafe class WindowsMemorySampler : IMemorySampler
                 new("standby", "Standby cache", Read(Counter.StandbyCore) + Read(Counter.StandbyNormal) + Read(Counter.StandbyReserve),
                     "Cached data Windows hands to programs as soon as they need it."),
             ],
-            Uptime: TimeSpan.FromMilliseconds(Environment.TickCount64));
+            Uptime: TimeSpan.FromMilliseconds(Environment.TickCount64))
+        { PagedTotal = (long)perf.KernelPaged * page };
     }
 
     private long Read(Counter counter)
@@ -184,7 +185,16 @@ public sealed unsafe class WindowsMemorySampler : IMemorySampler
                     StartTime: DateTimeOffset.FromFileTime(Math.Max(0, info->CreateTime)),
                     PrivateWorkingSet: info->WorkingSetPrivateSize,
                     WorkingSet: (long)info->WorkingSetSize,
-                    PrivateCommit: (long)info->PrivatePageCount));
+                    PrivateCommit: (long)info->PrivatePageCount)
+                {
+                    ParentPid = (int)info->Parent,
+                    Threads = info->Threads,
+                    Handles = info->Handles,
+                    Peak = info->Peak,
+                    CpuTicks = info->User + info->Kernel,
+                    ReadBytes = info->Read,
+                    WriteBytes = info->Written,
+                });
             }
             if (info->NextEntryOffset == 0)
             {
